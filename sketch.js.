@@ -1,0 +1,216 @@
+// TUGAS KOMPUTER GRAFIK
+// OBJEK 2D PESAWAT JET DAN TRANSFORMASI GEOMETRI
+// Menggunakan p5.js
+
+let posX = 400;
+let posY = 300;
+
+let sudut = 0;
+let ukuran = 1;
+let cermin = 1;
+let miring = 0;
+
+function setup() {
+  createCanvas(800, 600);
+}
+
+// ===============================
+// PROGRAM UTAMA
+// ===============================
+function draw() {
+  background(235, 240, 248);
+
+  drawGrid();
+
+  // Transformasi geometris
+  push();
+
+  translate(posX, posY);
+  rotate(sudut);
+  scale(ukuran * cermin, ukuran);
+  shearX(miring);
+
+  drawJet();
+
+  pop();
+
+  drawHUD();
+}
+
+// ===============================
+// OBJEK PESAWAT JET 2D
+// ===============================
+function drawJet() {
+  stroke(20);
+  strokeWeight(2);
+
+  // Badan pesawat
+  fill(35, 100, 220);
+  rectMode(CENTER);
+  rect(0, 0, 125, 30);
+
+  // Hidung pesawat lancip
+  fill(240, 65, 65);
+  triangle(
+    62, -15,
+    62, 15,
+    105, 0
+  );
+
+  // Sayap utama bagian atas
+  fill(45, 125, 240);
+  triangle(
+    5, -12,
+    -25, -12,
+    -65, -65
+  );
+
+  // Sayap utama bagian bawah
+  fill(45, 125, 240);
+  triangle(
+    5, 12,
+    -25, 12,
+    -65, 65
+  );
+
+  // Ekor atas
+  fill(25, 75, 190);
+  triangle(
+    -48, -15,
+    -75, -15,
+    -85, -40
+  );
+
+  // Ekor bawah
+  fill(25, 75, 190);
+  triangle(
+    -48, 15,
+    -75, 15,
+    -85, 40
+  );
+
+  // Kokpit
+  fill(170, 225, 255);
+  rect(30, 0, 20, 12, 4);
+
+  // Titik pusat
+  noStroke();
+  fill(255, 220, 0);
+  circle(0, 0, 6);
+}
+
+// ===============================
+// GRID DAN SUMBU KOORDINAT
+// ===============================
+function drawGrid() {
+  stroke(215);
+  strokeWeight(1);
+
+  for (let x = 0; x <= width; x += 30) {
+    line(x, 0, x, height);
+  }
+
+  for (let y = 0; y <= height; y += 30) {
+    line(0, y, width, y);
+  }
+
+  // Sumbu tengah
+  stroke(130);
+  strokeWeight(2);
+
+  line(width / 2, 0, width / 2, height);
+  line(0, height / 2, width, height / 2);
+}
+
+// ===============================
+// PANEL INFORMASI
+// ===============================
+function drawHUD() {
+  noStroke();
+
+  fill(20, 30, 55);
+  rectMode(CORNER);
+  rect(10, 10, 285, 190, 8);
+
+  fill(255);
+  textSize(15);
+
+  text("PESAWAT JET 2D - KOMPUTER GRAFIK", 20, 32);
+
+  textSize(12);
+  text("W / A / S / D : Translasi", 20, 55);
+  text("R : Rotasi", 20, 73);
+  text("+ / - : Scaling", 20, 91);
+  text("X : Refleksi Horizontal", 20, 109);
+  text("H : Shearing", 20, 127);
+  text("0 : Reset", 20, 145);
+
+  text("Posisi X : " + posX, 20, 165);
+  text("Posisi Y : " + posY, 150, 165);
+
+  text("Rotasi : " + round(degrees(sudut)) + " derajat", 20, 183);
+  text("Skala : " + ukuran.toFixed(2), 150, 183);
+}
+
+// ===============================
+// KONTROL KEYBOARD
+// ===============================
+function keyPressed() {
+
+  // Translasi
+  if (key === "w" || key === "W") {
+    posY -= 15;
+  }
+
+  if (key === "s" || key === "S") {
+    posY += 15;
+  }
+
+  if (key === "a" || key === "A") {
+    posX -= 15;
+  }
+
+  if (key === "d" || key === "D") {
+    posX += 15;
+  }
+
+  // Rotasi
+  if (key === "r" || key === "R") {
+    sudut += radians(15);
+  }
+
+  // Scaling
+  if (key === "+" || key === "=") {
+    ukuran += 0.1;
+    ukuran = constrain(ukuran, 0.3, 2.5);
+  }
+
+  if (key === "-") {
+    ukuran -= 0.1;
+    ukuran = constrain(ukuran, 0.3, 2.5);
+  }
+
+  // Refleksi horizontal
+  if (key === "x" || key === "X") {
+    cermin *= -1;
+  }
+
+  // Shearing
+  if (key === "h" || key === "H") {
+    miring += radians(6);
+
+    if (miring > radians(36)) {
+      miring = 0;
+    }
+  }
+
+  // Reset
+  if (key === "0") {
+    posX = 400;
+    posY = 300;
+    sudut = 0;
+    ukuran = 1;
+    cermin = 1;
+    miring = 0;
+  }
+}
